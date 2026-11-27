@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>취득세 계산기 - 부동산 취득세 자동계산 2025</title>
+  <meta name="description" content="2025년 최신 취득세 계산기. 아파트, 단독주택, 오피스텔, 상업용 부동산의 취득세, 지방교육세, 농어촌특별세를 자동으로 계산합니다. 조정대상지역 여부, 주택 보유 수에 따른 중과세율 반영.">
+  <meta name="keywords" content="취득세 계산기, 부동산 취득세, 취득세율, 2025 취득세, 주택 취득세, 아파트 취득세, 취득세 중과, 조정대상지역 취득세">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="취득세 계산기">
+  <meta property="og:title" content="취득세 계산기 - 부동산 취득세 자동계산 2025">
+  <meta property="og:description" content="2025년 최신 취득세 계산기. 부동산 종류와 보유 주택 수에 따른 취득세, 지방교육세, 농어촌특별세를 간편하게 계산하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://realty-tax.app/">
+  <meta property="og:image" content="https://realty-tax.app/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="취득세 계산기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="취득세 계산기 - 부동산 취득세 자동계산 2025">
+  <meta name="twitter:description" content="2025년 최신 취득세 계산기. 부동산 취득세를 자동으로 계산합니다.">
+  <meta name="twitter:image" content="https://realty-tax.app/og-image.png">
+  <link rel="canonical" href="https://realty-tax.app/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .fade-in { animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+
+  <!-- 헤더 -->
+  <header class="bg-gradient-to-b from-blue-700 to-blue-600 text-white px-4 py-7 text-center">
+    <div class="max-w-[480px] mx-auto">
+      <h1 class="text-2xl font-bold tracking-tight">취득세 계산기</h1>
+      <p class="text-blue-200 text-sm mt-1.5">2025년 기준 부동산 취득세 자동계산</p>
+    </div>
+  </header>
+
+  <main class="max-w-[480px] mx-auto px-4 py-5 space-y-4">
+
+    <!-- ADSENSE:header -->
+    <!-- 광고 삽입 위치: 헤더 하단 -->
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+
+    <!-- 입력 카드 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 space-y-5">
+      <h2 class="text-sm font-semibold text-gray-700 uppercase tracking-wide">취득 정보 입력</h2>
+
+      <!-- 취득가액 -->
+      <div>
+        <label for="price" class="block text-sm font-medium text-gray-700 mb-1.5">
+          취득가액 <span class="text-red-500">*</span>
+        </label>
+        <div class="relative">
+          <input
+            type="text"
+            id="price"
+            inputmode="numeric"
+            placeholder="500,000,000"
+            autocomplete="off"
+            class="w-full px-4 py-3 pr-10 border border-gray-300 rounded-xl text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-300"
+            oninput="onPriceInput(this)"
+          >
+          <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none">원</span>
+        </div>
+        <p id="priceHelper" class="text-xs text-blue-600 mt-1.5 min-h-[16px]"></p>
+      </div>
+
+      <!-- 부동산 유형 -->
+      <div>
+        <label for="propertyType" class="block text-sm font-medium text-gray-700 mb-1.5">부동산 유형</label>
+        <select
+          id="propertyType"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          onchange="onTypeChange()"
+        >
+          <option value="아파트">아파트</option>
+          <option value="단독주택">단독주택</option>
+          <option value="오피스텔">오피스텔</option>
+          <option value="상업용">상업용</option>
+        </select>
+      </div>
+
+      <!-- 보유 주택 수 -->
+      <div id="usageGroup">
+        <label for="usage" class="block text-sm font-medium text-gray-700 mb-1.5">보유 주택 수 <span class="text-gray-400 font-normal">(이 주택 취득 후 기준)</span></label>
+        <select
+          id="usage"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          onchange="onUsageChange()"
+        >
+          <option value="1주택">1주택</option>
+          <option value="2주택">2주택</option>
+          <option value="3주택이상">3주택 이상</option>
+          <option value="법인">법인</option>
+        </select>
+      </div>
+
+      <!-- 지역 구분 -->
+      <div id="regionGroup">
+        <label for="region" class="block text-sm font-medium text-gray-700 mb-1.5">지역 구분</label>
+        <select
+          id="region"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          onchange="calculate()"
+        >
+          <option value="조정">조정대상지역</option>
+          <option value="비조정">비조정지역</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ADSENSE:middle -->
+    <!-- 광고 삽입 위치: 입력 폼과 결과 사이 -->
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+
+    <!-- 결과 카드 -->
+    <div id="resultsCard" class="hidden">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+        <h2 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4">세금 계산 결과</h2>
+
+        <!-- 적용 취득세율 뱃지 -->
+        <div class="bg-blue-50 border border-blue-100 rounded-xl px-4 py-3.5 mb-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-blue-600 font-medium mb-0.5">적용 취득세율</p>
+            <p class="text-xs text-blue-500" id="rateNote"></p>
+          </div>
+          <span id="rateDisplay" class="text-2xl font-bold text-blue-700 tabular-nums"></span>
+        </div>
+
+        <!-- 세금 항목별 내역 -->
+        <div class="divide-y divide-gray-100">
+          <div class="flex items-center justify-between py-3.5">
+            <span class="text-sm text-gray-600">취득세</span>
+            <span id="acquisitionTaxDisplay" class="text-sm font-semibold text-gray-900 tabular-nums"></span>
+          </div>
+          <div class="flex items-center justify-between py-3.5">
+            <span class="text-sm text-gray-600">지방교육세</span>
+            <span id="educationTaxDisplay" class="text-sm font-semibold text-gray-900 tabular-nums"></span>
+          </div>
+          <div class="flex items-center justify-between py-3.5">
+            <span class="text-sm text-gray-600">농어촌특별세</span>
+            <span id="ruralTaxDisplay" class="text-sm font-semibold text-gray-900 tabular-nums"></span>
+          </div>
+        </div>
+
+        <!-- 총 납부세금 -->
+        <div class="mt-4 bg-gray-900 rounded-xl px-4 py-4 flex items-center justify-between">
+          <span class="text-sm text-gray-300 font-medium">총 납부세금</span>
+          <span id="totalTaxDisplay" class="text-xl font-bold text-white tabular-nums"></span>
+        </div>
+
+        <!-- 취득가액 대비 실질세율 -->
+        <p class="text-xs text-gray-400 text-center mt-3" id="effectiveRateDisplay"></p>
+
+        <!-- 주의사항 -->
+        <div class="mt-4 bg-amber-50 border border-amber-100 rounded-xl p-3.5">
+          <p class="text-xs font-medium text-amber-700 mb-1">주의사항</p>
+          <p class="text-xs text-amber-600 leading-relaxed">본 계산기는 참고용이며, 실제 납부세액은 과세 기관의 공식 고지를 따릅니다.</p>
+          <p class="text-xs text-amber-600 leading-relaxed mt-1">농어촌특별세는 전용면적 85㎡ 이하(국민주택규모) 주택 취득 시 비과세될 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 초기 안내 (입력 전) -->
+    <div id="emptyState" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center">
+      <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+      </div>
+      <p class="text-gray-700 text-sm font-medium">취득가액을 입력하세요</p>
+      <p class="text-gray-400 text-xs mt-1">취득세가 자동으로 계산됩니다</p>
+    </div>
+
+    <!-- 취득세율 안내표 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <h3 class="text-sm font-semibold text-gray-800 mb-3">2025년 취득세율 안내</h3>
+      <div class="space-y-2.5">
+        <div class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-blue-400 mt-1.5 flex-shrink-0"></span>
+          <p class="text-xs text-gray-600 leading-relaxed"><span class="font-medium text-gray-800">주택 1주택:</span> 6억 이하 1% / 6억~9억 1~3% 비례 / 9억 초과 3%</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-orange-400 mt-1.5 flex-shrink-0"></span>
+          <p class="text-xs text-gray-600 leading-relaxed"><span class="font-medium text-gray-800">2주택 조정대상지역:</span> 8%</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-orange-400 mt-1.5 flex-shrink-0"></span>
+          <p class="text-xs text-gray-600 leading-relaxed"><span class="font-medium text-gray-800">2주택 비조정지역:</span> 1~3% (기본세율)</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-red-400 mt-1.5 flex-shrink-0"></span>
+          <p class="text-xs text-gray-600 leading-relaxed"><span class="font-medium text-gray-800">3주택이상 조정대상지역:</span> 12%</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-red-400 mt-1.5 flex-shrink-0"></span>
+          <p class="text-xs text-gray-600 leading-relaxed"><span class="font-medium text-gray-800">3주택이상 비조정지역:</span> 8%</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-red-600 mt-1.5 flex-shrink-0"></span>
+          <p class="text-xs text-gray-600 leading-relaxed"><span class="font-medium text-gray-800">법인 취득:</span> 12% (전 지역)</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-gray-400 mt-1.5 flex-shrink-0"></span>
+          <p class="text-xs text-gray-600 leading-relaxed"><span class="font-medium text-gray-800">오피스텔 · 상업용:</span> 4% (기본)</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="max-w-[480px] mx-auto px-4 py-6 mt-2 border-t border-gray-200 text-center space-y-2">
+    <p class="text-xs text-gray-400">세금 신고 및 납부는 반드시 세무 전문가와 상담하시기 바랍니다.</p>
+    <div class="flex items-center justify-center gap-4">
+      <a href="privacy.html" class="text-xs text-blue-500 hover:underline">개인정보처리방침</a>
+      <span class="text-gray-200 text-xs">|</span>
+      <span class="text-xs text-gray-400">© 2025 취득세 계산기</span>
+    </div>
+  </footer>
+
+  <!-- ADSENSE:bottom -->
+  <!-- 광고 삽입 위치: 페이지 하단 -->
+  <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+
+  <script>
+    // ───────── 유틸리티 ─────────
+    function getRawPrice() {
+      return parseInt(document.getElementById('price').value.replace(/[^0-9]/g, '')) || 0;
+    }
+
+    function formatWon(amount) {
+      return Math.round(amount).toLocaleString('ko-KR') + '원';
+    }
+
+    function formatRate(rate) {
+      return (rate * 100).toFixed(2).replace(/\.?0+$/, '') + '%';
+    }
+
+    function displayPriceHelper(price) {
+      const el = document.getElementById('priceHelper');
+      if (!price) { el.textContent = ''; return; }
+      if (price >= 100000000) {
+        const eok = Math.floor(price / 100000000);
+        const rem = price % 100000000;
+        let txt = eok + '억';
+        if (rem >= 10000) txt += ' ' + Math.floor(rem / 10000).toLocaleString('ko-KR') + '만';
+        el.textContent = '= ' + txt + '원';
+      } else if (price >= 10000) {
+        el.textContent = '= ' + Math.floor(price / 10000).toLocaleString('ko-KR') + '만원';
+      } else {
+        el.textContent = '';
+      }
+    }
+
+    // ───────── 취득세율 계산 ─────────
+    // 지방세법 기준 주택 1주택 슬라이딩 세율
+    // 취득세율(%) = (취득가액/억원 × 2/3) - 3  (6억 초과 ~ 9억 이하)
+    function getResidentialRate(price) {
+      if (price <= 600000000) return 0.01;
+      if (price > 900000000) return 0.03;
+      const eok = price / 100000000;
+      return ((eok * 2 / 3) - 3) / 100;
+    }
+
+    function computeTax(price, propertyType, usage, region) {
+      let rate = 0;
+      let educationMult = 0.1;  // 지방교육세: 주택 취득세의 10%
+      let ruralRate = 0;
+      let rateNote = '';
+
+      if (propertyType === '상업용') {
+        rate = 0.04;
+        educationMult = 0.2;    // 비주택: 취득세의 20%
+        ruralRate = 0.002;
+        rateNote = '상업용 기본세율';
+      } else {
+        const isResidential = (propertyType === '아파트' || propertyType === '단독주택');
+
+        if (usage === '법인') {
+          rate = 0.12;
+          educationMult = 0.1;
+          ruralRate = 0.006;
+          rateNote = '법인 중과세율';
+        } else if (usage === '3주택이상') {
+          if (region === '조정') {
+            rate = 0.12;
+            rateNote = '3주택이상 조정대상지역';
+          } else {
+            rate = 0.08;
+            rateNote = '3주택이상 비조정지역';
+          }
+          educationMult = 0.1;
+          ruralRate = 0.006;
+        } else if (usage === '2주택') {
+          if (region === '조정') {
+            rate = 0.08;
+            educationMult = 0.1;
+            ruralRate = 0.006;
+            rateNote = '2주택 조정대상지역';
+          } else {
+            if (isResidential) {
+              rate = getResidentialRate(price);
+              educationMult = 0.1;
+              ruralRate = rate <= 0.01 ? 0 : 0.002;
+              rateNote = '2주택 비조정지역 (기본세율)';
+            } else {
+              // 오피스텔 비조정 2주택: 오피스텔 기본세율
+              rate = 0.04;
+              educationMult = 0.2;
+              ruralRate = 0.002;
+              rateNote = '오피스텔 기본세율';
+            }
+          }
+        } else {
+          // 1주택
+          if (isResidential) {
+            rate = getResidentialRate(price);
+            educationMult = 0.1;
+            ruralRate = rate <= 0.01 ? 0 : 0.002;
+            if (rate <= 0.01) rateNote = '1주택 (6억 이하)';
+            else if (rate >= 0.03) rateNote = '1주택 (9억 초과)';
+            else rateNote = '1주택 (6억~9억 비례세율)';
+          } else {
+            rate = 0.04;
+            educationMult = 0.2;
+            ruralRate = 0.002;
+            rateNote = '오피스텔 기본세율';
+          }
+        }
+      }
+
+      const acquisitionTax = Math.round(price * rate);
+      const educationTax = Math.round(acquisitionTax * educationMult);
+      const ruralTax = Math.round(price * ruralRate);
+      const totalTax = acquisitionTax + educationTax + ruralTax;
+
+      return { rate, rateNote, acquisitionTax, educationTax, ruralTax, totalTax };
+    }
+
+    // ───────── UI 이벤트 ─────────
+    function onPriceInput(input) {
+      const raw = input.value.replace(/[^0-9]/g, '');
+      input.value = raw ? parseInt(raw).toLocaleString('ko-KR') : '';
+      calculate();
+    }
+
+    function onTypeChange() {
+      const type = document.getElementById('propertyType').value;
+      const usageGroup = document.getElementById('usageGroup');
+      const regionGroup = document.getElementById('regionGroup');
+
+      if (type === '상업용') {
+        usageGroup.classList.add('hidden');
+        regionGroup.classList.add('hidden');
+      } else {
+        usageGroup.classList.remove('hidden');
+        onUsageChange();
+      }
+      calculate();
+    }
+
+    function onUsageChange() {
+      const usage = document.getElementById('usage').value;
+      const type = document.getElementById('propertyType').value;
+      const regionGroup = document.getElementById('regionGroup');
+
+      if (type === '상업용' || usage === '법인') {
+        regionGroup.classList.add('hidden');
+      } else {
+        regionGroup.classList.remove('hidden');
+      }
+      calculate();
+    }
+
+    function calculate() {
+      const price = getRawPrice();
+      displayPriceHelper(price);
+
+      const resultsCard = document.getElementById('resultsCard');
+      const emptyState = document.getElementById('emptyState');
+
+      if (!price || price <= 0) {
+        resultsCard.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      const type = document.getElementById('propertyType').value;
+      const usage = type !== '상업용' ? document.getElementById('usage').value : '1주택';
+      const region = (type !== '상업용' && usage !== '법인') ? document.getElementById('region').value : '비조정';
+
+      const { rate, rateNote, acquisitionTax, educationTax, ruralTax, totalTax } = computeTax(price, type, usage, region);
+
+      document.getElementById('rateDisplay').textContent = formatRate(rate);
+      document.getElementById('rateNote').textContent = rateNote;
+      document.getElementById('acquisitionTaxDisplay').textContent = formatWon(acquisitionTax);
+      document.getElementById('educationTaxDisplay').textContent = formatWon(educationTax);
+      document.getElementById('ruralTaxDisplay').textContent = ruralTax === 0 ? '비과세 (85㎡ 이하 가정)' : formatWon(ruralTax);
+      document.getElementById('totalTaxDisplay').textContent = formatWon(totalTax);
+
+      const effectiveRate = (totalTax / price * 100).toFixed(2);
+      document.getElementById('effectiveRateDisplay').textContent =
+        '취득가액 대비 실질 세율 ' + effectiveRate + '%';
+
+      emptyState.classList.add('hidden');
+      resultsCard.classList.remove('hidden');
+    }
+
+    // 초기화
+    onTypeChange();
+  </script>
+</body>
+</html>
